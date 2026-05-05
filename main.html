@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowessence Philippines</title>
+
+  <!-- ── STYLESHEETS ── -->
+  <!-- Loaded in order: base first (variables/reset), then page-specific styles -->
+  <link rel="stylesheet" href="base.css">     <!-- Global: variables, nav, buttons, product cards -->
+  <link rel="stylesheet" href="home.css">     <!-- Hero section, carousel, footer -->
+  <link rel="stylesheet" href="products.css"> <!-- Product detail, ratings, qty control -->
+  <link rel="stylesheet" href="cart.css">     <!-- Shopping cart layout -->
+  <link rel="stylesheet" href="orders.css">   <!-- My Orders page -->
+  <link rel="stylesheet" href="about.css">    <!-- Team cards, profile page -->
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION BAR
+     Sticky nav — stays at top on scroll
+     Active nav link is highlighted via JS
+     ══════════════════════════════════════ -->
+<nav>
+  <!-- Logo: always navigates back to Home -->
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-circle">G</div>
+    <span class="logo-text">Glowessence</span>
+  </div>
+
+  <!-- Nav links: each has an id so showPage() can highlight the active one -->
+  <!-- id="nav-home" matches the pattern: showPage() looks for "nav-" + page name -->
+  <a onclick="showPage('home')"     id="nav-home"     class="active">Home</a>
+  <a onclick="showPage('products')" id="nav-products">Product</a>
+  <a onclick="showPage('orders')"   id="nav-orders">Orders</a>
+  <a onclick="showPage('cart')"     id="nav-cart">Cart</a>
+  <a onclick="showPage('about')"    id="nav-about">About Us</a>
+  <!-- NOTE: No Login link here — user is already logged in on this page -->
+</nav>
+
+<!-- ══════════════════════════════════════
+     TOAST NOTIFICATION
+     Slides up from the bottom when
+     showToast(msg) is called in app.js
+     ══════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE: HOME
+     Default visible page (.active class)
+     Contains hero carousel + featured products
+     ══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- ── HERO SECTION WITH CAROUSEL ── -->
+  <div class="hero">
+    <div class="carousel">
+
+      <!-- SLIDE 1 — default visible (.active) -->
+      <div class="carousel-slide active">
+        <div class="hero-content">
+          <h1>Glow From<br><em>Within</em></h1>
+          <p>Premium Skincare · Philippines</p>
+          <button class="btn btn-white" onclick="showPage('products')">Shop Now</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="carousel-slide">
+        <div class="hero-content">
+          <h1>Sun Protection<br><em>Perfected</em></h1>
+          <p>SPF50 · Whitening · All Skin Types</p>
+          <button class="btn btn-white" onclick="showPage('products')">Explore</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="carousel-slide">
+        <div class="hero-content">
+          <h1>Feel Confident<br><em>Every Day</em></h1>
+          <p>Trusted by Thousands</p>
+          <button class="btn btn-white" onclick="showPage('products')">Discover</button>
+        </div>
+      </div>
+
+      <!-- Left/Right arrow navigation buttons -->
+      <!-- &#8249; = ‹  &#8250; = › (HTML arrow entities) -->
+      <button class="carousel-btn prev" onclick="moveSlide(-1)">&#8249;</button>
+      <button class="carousel-btn next" onclick="moveSlide(1)">&#8250;</button>
+
+      <!-- Dot indicators — clicking jumps directly to that slide index -->
+      <div class="carousel-dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+      </div>
+    </div>
+  </div><!-- end .hero -->
+
+  <!-- ── FEATURED PRODUCTS ── -->
+  <!-- Populated by renderHomeProducts() in app.js — shows first 4 products -->
+  <section class="section">
+    <h2 class="section-title">Featured Products</h2>
+    <p class="section-sub">Curated for your glow</p>
+    <div class="products-grid" id="home-products"></div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <div class="footer-contact">
+      <strong>Contact</strong>
+      glowessence@gmail.com.ph<br>
+      (02) 6767 911
+    </div>
+    <div class="social-icons">
+      <a class="social-icon" title="Facebook">f</a>
+      <a class="social-icon" title="Instagram">&#9675;</a>
+      <a class="social-icon" title="TikTok">♪</a>
+    </div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+
+</div><!-- end #page-home -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: PRODUCTS
+     Shows all 20 products in a grid
+     Has category filter buttons at top
+     Populated by renderAllProducts() in app.js
+     ══════════════════════════════════════ -->
+<div class="page" id="page-products">
+  <section class="section">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-sub">Skincare essentials</p>
+
+    <!-- ── CATEGORY FILTER BUTTONS ── -->
+    <!-- Each button calls filterProducts() with its category name -->
+    <!-- filterProducts() uses ID ranges to filter: sunscreen=1-5, serum=6-10, etc. -->
+    <div class="category-filter">
+      <button onclick="filterProducts('all')">All</button>
+      <button onclick="filterProducts('sunscreen')">Sunscreen</button>
+      <button onclick="filterProducts('serum')">Serum</button>
+      <button onclick="filterProducts('cleanser')">Cleanser</button>
+      <button onclick="filterProducts('moisturizer')">Moisturizer</button>
+    </div>
+    <br><br>
+
+    <!-- Grid container: filled dynamically by renderAllProducts() or filterProducts() -->
+    <div class="products-grid" id="all-products"></div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div><!-- end #page-products -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: PRODUCT DETAIL
+     Shown when user clicks any product card
+     All fields populated by viewProduct(id)
+     Has quantity control, Add to Cart, Buy Now
+     ══════════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div class="product-detail">
+
+    <!-- Back button: goBackFromDetail() returns to the page user came from -->
+    <button class="back-btn" onclick="goBackFromDetail()">← Back</button>
+
+    <!-- ── PRODUCT MAIN INFO (image + details side by side) ── -->
+    <div class="product-detail-inner">
+
+      <!-- Left side: product image — filled by viewProduct() as <img> tag -->
+      <div class="product-detail-img" id="detail-img">🧴</div>
+
+      <!-- Right side: all product details -->
+      <div class="product-detail-info">
+        <h2 id="detail-name"></h2>                          <!-- Product name -->
+        <div class="stars" id="detail-stars"></div>         <!-- Star rating -->
+        <div style="font-size:12px;color:#aaa;" id="detail-ratings-sold"></div> <!-- "6,000 ratings | 998 sold" -->
+
+        <!-- Price row: current price + crossed-out original price -->
+        <div class="price-row">
+          <span class="price-big" id="detail-price"></span>  <!-- e.g. ₱450.00 -->
+          <span class="price-orig" id="detail-orig"></span>  <!-- e.g. ₱500.00 (strikethrough) -->
+        </div>
+
+        <div class="guarantee">✓ Guaranteed to get within 3–5 business days</div>
+
+        <!-- ── QUANTITY CONTROL ── -->
+        <!-- changeQty(-1) decreases, changeQty(1) increases -->
+        <!-- Math.max(1,...) in JS prevents going below 1 -->
+        <div class="qty-row">
+          <span>Quantity</span>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(-1)">−</button>
+            <input type="number" id="qty-input" value="1" min="1">
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <!-- ── ACTION BUTTONS ── -->
+        <!-- addToCart() reads qty from #qty-input and adds to cart array -->
+        <!-- buyNow() skips cart and goes directly to orders -->
+        <div class="detail-actions">
+          <button class="btn btn-outline" onclick="addToCart()">ADD TO CART</button>
+          <button class="btn btn-pink" onclick="buyNow()">BUY NOW</button>
+        </div>
+
+        <!-- Share icons (decorative only — no real sharing functionality) -->
+        <div class="share-row">
+          <span>SHARE</span>
+          <span class="share-icon">f</span>
+          <span class="share-icon">&#9675;</span>
+          <span class="share-icon">&#128279;</span>
+        </div>
+      </div><!-- end .product-detail-info -->
+    </div><!-- end .product-detail-inner -->
+
+    <!-- ── PRODUCT DESCRIPTION ── -->
+    <!-- Text content filled by viewProduct() from the product's desc property -->
+    <div class="product-desc-section">
+      <h3>Product Description</h3>
+      <p id="detail-desc"></p>
+    </div>
+
+    <!-- ── RATINGS & REVIEWS ── -->
+    <div class="ratings-section product-desc-section" style="margin-top:24px;">
+      <h3>Product Ratings</h3>
+      <div class="rating-overview">
+        <div class="rating-big" id="detail-rating-num"></div> <!-- e.g. "5.0" -->
+        <div>
+          <div class="rating-stars" id="detail-rating-stars"></div>
+          <div style="font-size:12px;color:#aaa;">out of 5</div>
+        </div>
+      </div>
+      <!-- Review cards injected here by viewProduct() -->
+      <div id="reviews-container"></div>
+
+      <!-- Pagination (decorative only — no real multi-page reviews) -->
+      <div class="pagination">
+        <button class="page-btn">‹</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">›</button>
+      </div>
+    </div>
+
+    <!-- ── YOU MAY ALSO LIKE ── -->
+    <!-- Shows 4 other products (excluding the current one) -->
+    <!-- Populated by viewProduct() using products.filter(p => p.id !== id).slice(0,4) -->
+    <div class="also-like">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="also-like-products" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+
+  </div>
+</div><!-- end #page-detail -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: CART
+     Shows items added to cart
+     Allows qty change, remove, select, checkout
+     Populated by renderCart() in app.js
+     ══════════════════════════════════════ -->
+<div class="page" id="page-cart">
+  <div class="cart-container">
+    <h2 class="cart-title">Shopping Cart</h2>
+
+    <!-- Cart item cards injected here by renderCart() -->
+    <!-- Shows empty state (🛒) if cart array is empty -->
+    <div id="cart-items-container" class="cart-items"></div>
+
+    <!-- ── CART FOOTER (hidden when cart is empty) ── -->
+    <!-- style="display:none" is overridden by renderCart() when items exist -->
+    <div id="cart-footer" class="cart-footer" style="display:none;">
+
+      <!-- Select All checkbox -->
+      <!-- selectAll(this) passes the checkbox element to update all items -->
+      <div class="select-all-row">
+        <input type="checkbox" id="select-all" onchange="selectAll(this)">
+        <label for="select-all">Select All (<span id="cart-count">0</span>)</label>
+      </div>
+
+      <!-- Total price of SELECTED items only -->
+      <div class="cart-total">
+        Total Item (<span id="selected-count">0</span>) &nbsp;
+        <strong id="cart-total-price">₱0</strong>
+      </div>
+
+      <!-- Checkout: moves selected items to orders, removes from cart -->
+      <button class="checkout-btn" onclick="checkout()">CHECKOUT</button>
+    </div>
+
+    <!-- ── YOU MAY ALSO LIKE (Cart version) ── -->
+    <!-- Shows first 3 products -->
+    <div class="also-like" style="margin-top:40px;">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="cart-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div><!-- end #page-cart -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: ORDERS
+     Shows all placed orders
+     Orders are added from buyNow(), buyProduct(), or checkout()
+     Populated by renderOrders() in app.js
+     ══════════════════════════════════════ -->
+<div class="page" id="page-orders">
+  <div class="orders-container">
+    <h2 class="section-title" style="margin-bottom:32px;">My Orders</h2>
+
+    <!-- Order cards injected here by renderOrders() -->
+    <!-- Shows empty state (📦) if orders array is empty -->
+    <div id="orders-container"></div>
+
+    <!-- ── YOU MAY ALSO LIKE (Orders version) ── -->
+    <!-- Shows products at index 3-6 (different from home/cart suggestions) -->
+    <div class="also-like" style="margin-top:40px;">
+      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
+      <div class="products-grid" id="orders-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div><!-- end #page-orders -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: ABOUT US
+     Shows the team grid
+     Clicking a card calls viewProfile(id)
+     Populated by renderTeam() in app.js
+     ══════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <!-- Hero banner at the top of the About page -->
+  <div class="about-hero">
+    <div class="about-hero-content">
+      <h2>Our Team</h2>
+      <p>A collective of designers, analysts, and developers united by a commitment to building beautiful, functional skincare experiences.</p>
+    </div>
+  </div>
+
+  <!-- Team grid: 6 cards, each clickable to open a profile -->
+  <!-- Populated dynamically by renderTeam() from the teamMembers array in app.js -->
+  <div class="team-section">
+    <h2 class="section-title">Meet the People Behind Glowessence</h2>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Glowessence</div>
+    <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+  </footer>
+</div><!-- end #page-about -->
+
+
+<!-- ══════════════════════════════════════
+     PAGE: PROFILE
+     Individual team member detail page
+     All fields filled by viewProfile(id) in app.js
+     Back button returns to About Us
+     ══════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="profile-container">
+
+    <!-- Back button: always goes back to the About Us page -->
+    <button class="back-btn" onclick="showPage('about')">← Back to Team</button>
+
+    <div class="profile-card">
+
+      <!-- ── PROFILE HEADER ── -->
+      <!-- Pink/mauve background with avatar image and member info -->
+      <div class="profile-header">
+
+        <!-- Avatar: viewProfile() injects <img src="..."> here -->
+        <div class="profile-avatar" id="profile-avatar"></div>
+
+        <div class="profile-info-text">
+          <h2 id="profile-name"></h2>         <!-- Member name -->
+          <div class="role" id="profile-role"></div>  <!-- Role title -->
+          <p class="profile-bio" id="profile-bio"></p> <!-- Bio text -->
+
+          <!-- Expertise tags: e.g. "UI Design", "Figma" -->
+          <!-- Each tag is a <span class="tag"> injected by viewProfile() -->
+          <div class="expertise-label">Expertise</div>
+          <div class="expertise-tags" id="profile-tags"></div>
+
+          <!-- The member's specific contribution to this project -->
+          <div class="role-in-project">
+            <div class="expertise-label">Role in the Project</div>
+            <p id="profile-project-role"></p>
+          </div>
+        </div>
+
+      </div><!-- end .profile-header -->
+
+      <!-- ── OTHER TEAM MEMBERS ── -->
+      <!-- Shows all members EXCEPT the currently viewed one -->
+      <!-- Clicking any card calls viewProfile(id) to switch to that member -->
+      <div class="other-members-section">
+        <h3>Other Team Members</h3>
+        <div class="other-members-grid" id="other-members"></div>
+      </div>
+
+    </div><!-- end .profile-card -->
+  </div>
+</div><!-- end #page-profile -->
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+     app.js is loaded at the bottom of <body>
+     so all HTML elements exist before the
+     script tries to access them with getElementById
+     ══════════════════════════════════════ -->
+<script src="app.js"></script>
+
+</body>
+</html>

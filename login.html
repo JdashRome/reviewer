@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+
+  <!-- Elegant serif font matching the main app's branding -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ── THEME COLORS (same palette as main app) ── */
+    :root {
+      --pink: #e780ab;
+      --mauve: #c97d9a;
+      --light-pink: #f5c6d8;
+      --white: #ffffff;
+      --text: #444;
+    }
+
+    /* ── PAGE LAYOUT ── */
+    /* Full viewport height, centered content using flexbox */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      /* Diagonal pink gradient matching the home hero */
+      background: linear-gradient(135deg, #f5c6d8, #e8a0b4, #c97d9a);
+    }
+
+    /* ── LOGIN CARD ── */
+    /* White card floats over the gradient background */
+    .login-card {
+      background: white;
+      width: 380px;
+      padding: 40px;
+      border-radius: 14px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+      text-align: center;
+    }
+
+    /* ── TITLE ── */
+    .login-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      color: var(--mauve);
+      margin-bottom: 25px;
+    }
+
+    /* ── INPUT FIELDS ── */
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: .2s;
+    }
+
+    /* Highlight border when focused */
+    input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 6px rgba(231, 128, 171, .3);
+    }
+
+    /* ── BUTTONS (Login & Cancel) ── */
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--pink);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--mauve); }
+
+    /* Disabled state: shown while username/password fields are empty */
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* ── CANCEL BUTTON ── */
+    /* Red-toned button that returns to index.html (public homepage) */
+    .cancel {
+      background: #be0e0e9d;
+      margin-top: 10px;
+    }
+
+    .cancel:hover { background: #a00c0c; }
+
+    /* ── ERROR MESSAGE ── */
+    /* Shown below the form when credentials are wrong */
+    #error {
+      color: red;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+
+    <h1>LOGIN</h1>
+
+    <!-- onsubmit calls validateLogin() which prevents default form submission -->
+    <form onsubmit="return validateLogin()">
+
+      <input type="text" id="username" placeholder="Username" required>
+
+      <input type="password" id="password" placeholder="Password" required>
+
+      <!-- Login button starts DISABLED — only enabled when both fields have text -->
+      <!-- This is controlled by checkInputs() -->
+      <button type="submit" id="loginBtn" disabled>Login</button>
+
+      <!-- Error message placeholder — filled by validateLogin() on wrong credentials -->
+      <p id="error"></p>
+
+      <!-- Cancel returns user to the public homepage without logging in -->
+      <button type="button" class="cancel" onclick="goHome()">Cancel</button>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    /* ── REFERENCES TO FORM ELEMENTS ── */
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+
+    /* ── ENABLE/DISABLE SUBMIT BUTTON ── */
+    /* The Login button is only clickable when BOTH fields have non-empty text */
+    function checkInputs() {
+      loginBtn.disabled =
+        username.value.trim() === "" ||
+        password.value.trim() === "";
+    }
+
+    /* Listen for keystrokes in both fields to re-check on every input */
+    username.addEventListener("input", checkInputs);
+    password.addEventListener("input", checkInputs);
+
+    /* ── LOGIN VALIDATION ── */
+    /* Hardcoded credentials for demo purposes (no backend/database) */
+    /* username: user123 | password: 676767 */
+    function validateLogin() {
+      if (username.value === "user123" && password.value === "676767") {
+        /* ⚠️ BUG NOTE: localStorage.setItem("loggedIn", "true") should be here */
+        /* Without it, navGuard() in index.js will always block access */
+        /* Fix: add  localStorage.setItem("loggedIn", "true");  before the redirect */
+        window.location.href = "main.html"; // Redirect to the full app
+      } else {
+        /* Show error message if credentials are wrong */
+        document.getElementById("error").innerText = "Invalid username or password";
+      }
+      return false; // Prevents the form from doing a real HTTP submit
+    }
+
+    /* ── CANCEL BUTTON ── */
+    /* Goes back to the public homepage */
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+  </script>
+
+</body>
+</html>

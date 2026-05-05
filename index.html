@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page responsive on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowessence Philippines</title>
+
+  <!-- ── STYLESHEETS ── -->
+  <!-- base.css: global variables, nav, buttons, product cards -->
+  <link rel="stylesheet" href="base.css">
+  <!-- home.css: hero section, carousel, footer -->
+  <link rel="stylesheet" href="home.css">
+  <!-- products.css: product detail, ratings, quantity control -->
+  <link rel="stylesheet" href="products.css">
+  <!-- cart.css: shopping cart layout and items -->
+  <link rel="stylesheet" href="cart.css">
+  <!-- orders.css: my orders page -->
+  <link rel="stylesheet" href="orders.css">
+  <!-- about.css: team cards and profile page -->
+  <link rel="stylesheet" href="about.css">
+  <!-- main.css: dialog/modal popup styles -->
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- ══ LOGIN REQUIRED DIALOG ══ -->
+  <!-- This dialog appears when a guest (not logged in) tries to access protected pages -->
+  <!-- It mimics a JOptionPane-style popup, similar to Java Swing dialogs -->
+  <div id="dialog" class="dialog">
+    <div class="dialog-box">
+      <h3>Login Required</h3>
+      <!-- Message is dynamically set by showDialog() in index.js -->
+      <p id="dialog-message">You need to login first</p>
+      <button onclick="closeDialog()">OK</button>
+    </div>
+  </div>
+
+  <!-- ══ NAVIGATION BAR ══ -->
+  <!-- Sticky nav that stays at the top when scrolling -->
+  <nav>
+    <!-- Logo: clicking it always goes back to Home -->
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-circle">G</div>
+      <span class="logo-text">Glowessence</span>
+    </div>
+
+    <!-- Home: freely accessible (no login required) -->
+    <a href="#" onclick="showPage('home')">Home</a>
+
+    <!-- These links are protected — navGuard() checks localStorage for login status -->
+    <!-- If not logged in, it shows the dialog instead of navigating -->
+    <a href="#" onclick="navGuard('products')">Product</a>
+    <a href="#" onclick="navGuard('orders')">Orders</a>
+    <a href="#" onclick="navGuard('cart')">Cart</a>
+    <a href="#" onclick="navGuard('about')">About us</a>
+
+    <!-- Login redirects to the separate login.html page -->
+    <a href="login.html">Login</a>
+  </nav>
+
+  <!-- ══ TOAST NOTIFICATION ══ -->
+  <!-- Slides up from the bottom when triggered by showToast() in index.js -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ PAGE: HOME ══ -->
+  <!-- This is the only visible page on first load (.active class = display:block) -->
+  <div class="page active" id="page-home">
+
+    <!-- ── HERO SECTION WITH CAROUSEL ── -->
+    <div class="hero">
+      <div class="carousel">
+
+        <!-- SLIDE 1: Default visible slide on load -->
+        <div class="carousel-slide active">
+          <div class="hero-content">
+            <h1>Glow From<br><em>Within</em></h1>
+            <p>Premium Skincare · Philippines</p>
+            <!-- Calls showPage() to navigate to the products page -->
+            <button class="btn btn-white" onclick="showPage('products')">Shop Now</button>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="carousel-slide">
+          <div class="hero-content">
+            <h1>Sun Protection<br><em>Perfected</em></h1>
+            <p>SPF50 · Whitening · All Skin Types</p>
+            <button class="btn btn-white" onclick="showPage('products')">Explore</button>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="carousel-slide">
+          <div class="hero-content">
+            <h1>Feel Confident<br><em>Every Day</em></h1>
+            <p>Trusted by Thousands</p>
+            <button class="btn btn-white" onclick="showPage('products')">Discover</button>
+          </div>
+        </div>
+
+        <!-- Arrow buttons: moveSlide(-1) goes left, moveSlide(1) goes right -->
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#8249;</button>
+        <button class="carousel-btn next" onclick="moveSlide(1)">&#8250;</button>
+
+        <!-- Dot indicators: clicking a dot jumps directly to that slide -->
+        <div class="carousel-dots">
+          <div class="dot active" onclick="goToSlide(0)"></div>
+          <div class="dot" onclick="goToSlide(1)"></div>
+          <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED PRODUCTS SECTION ── -->
+    <section class="section">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">Curated for your glow</p>
+      <!-- This div is populated by renderHomeProducts() in index.js -->
+      <!-- It shows the first 4 products from the products array -->
+      <div class="products-grid" id="home-products"></div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <div class="footer-logo">Glowessence</div>
+      <div class="footer-contact">
+        <strong>Contact</strong>
+        glowessence@gmail.com.ph<br>
+        (02) 6767 911
+      </div>
+      <!-- Social media icon links -->
+      <div class="social-icons">
+        <a class="social-icon" title="Facebook">f</a>
+        <a class="social-icon" title="Instagram">&#9675;</a>
+        <a class="social-icon" title="TikTok">♪</a>
+      </div>
+      <p class="footer-copy">© 2026 Glowessence Philippines. All Rights Reserved. Stores Specialists, Inc.</p>
+    </footer>
+
+  </div><!-- end #page-home -->
+
+  <!-- index.js handles: carousel, nav guard, login check, home product rendering -->
+  <script src="index.js"></script>
+</body>
+</html>
